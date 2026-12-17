@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="id" style="scrollbar-gutter: stable;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Pemeriksaan — Skrining Pneumonia CBR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#FBF8F3',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2B24',
+        'on-surface-muted': '#526058',
+        'surface-linen': '#F4EFE6',
+        'border-sand': '#E6DFD3',
+        'border-card': '#E8E2D9',
+        'primary': '#2F5D4B',
+        'primary-hover': '#234739',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E8F1EC',
+        'on-primary-tint': '#1C2B24',
+        'accent': '#D95D39',
+        'accent-tint': '#FDF0EB',
+        'accent-border': '#F5CFC2',
+        'on-accent-tint': '#9E3B1E',
+        'negative-bg': '#EAF3EE',
+        'negative-text': '#245340',
+        'negative-border': '#BDD8C9',
+        'positive-bg': '#FDF1F0',
+        'positive-text': '#A62626',
+        'positive-border': '#F3C4C0',
+        'destructive': '#C53030',
+        'on-destructive': '#FFFFFF',
+        'destructive-hover': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'header': '80px',
+        'top-offset': '112px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] bg-canvas text-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Fixed Top Header (80px) -->
+  <header class="fixed top-0 left-0 right-0 z-40 h-header bg-canvas/95 backdrop-blur-sm border-b border-border-sand">
+    <div class="max-w-[1040px] mx-auto px-lg h-full flex items-center justify-between gap-md">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-default">
+        <span class="w-10 h-10 rounded-default bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="stethoscope" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface whitespace-nowrap">Skrining Pneumonia CBR</span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="flex items-center gap-xs">
+        <a href="../dashboard/Dashboard.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Dashboard</span>
+        </a>
+        <a href="../isi-data/IsiData.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Isi Data</span>
+        </a>
+        <a href="../hasil/Hasil.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Hasil</span>
+        </a>
+        <a href="../riwayat/Riwayat.html" aria-current="page" class="px-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Riwayat (12)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1040px] mx-auto px-lg pt-top-offset pb-2xl flex flex-col gap-lg">
+
+    <!-- Header Row -->
+    <div class="flex flex-wrap items-center justify-between gap-md">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+          Riwayat Pemeriksaan Lokal
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-xs tabular-nums">
+          12 pemeriksaan tersimpan secara lokal di peramban ini
+        </p>
+      </div>
+
+      <button type="button" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-sm h-11 px-lg rounded-full bg-surface border border-destructive text-destructive font-label text-label-md hover:bg-destructive-hover transition-colors duration-state-change">
+        <i data-lucide="trash-2" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-md">Hapus Semua Riwayat</span>
+      </button>
+    </div>
+
+    <!-- Full-Width History Table Card -->
+    <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface border border-border-sand rounded-xl shadow-[0_4px_20px_rgba(28,43,36,0.04)] overflow-hidden">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-linen border-b border-border-sand">
+          <tr>
+            <th scope="col" class="py-3.5 px-md font-label text-label-md text-on-surface-muted">Waktu</th>
+            <th scope="col" class="py-3.5 px-md font-label text-label-md text-on-surface-muted">Diagnosis</th>
+            <th scope="col" class="py-3.5 px-md font-label text-label-md text-on-surface-muted">Ringkasan Pasien</th>
+            <th scope="col" class="py-3.5 px-md font-label text-label-md text-on-surface-muted text-right">Keyakinan</th>
+            <th scope="col" class="py-3.5 px-md font-label text-label-md text-on-surface-muted text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border-sand font-body text-body-md">
+          <tr class="hover:bg-canvas/60 transition-colors duration-state-change">
+            <td class="py-md px-md tabular-nums">
+              <div class="font-semibold text-on-surface">12 Des 2026</div>
+              <div class="font-label text-label-sm text-on-surface-muted">14:08 WIB</div>
+            </td>
+            <td class="py-md px-md">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-positive-bg text-positive-text border border-positive-border font-label text-label-sm whitespace-nowrap">Positif Pneumonia</span>
+            </td>
+            <td class="py-md px-md tabular-nums">
+              <div class="text-on-surface">Usia 54 th · Suhu 39,2 °C</div>
+              <div class="font-label text-label-sm text-on-surface-muted">SpO2 89%</div>
+            </td>
+            <td class="py-md px-md text-right tabular-nums">
+              <div class="font-semibold text-on-surface">80,6%</div>
+              <div class="font-label text-label-sm text-on-surface-muted">Kemiripan 92,0%</div>
+            </td>
+            <td class="py-md px-md text-right">
+              <div class="inline-flex items-center justify-end gap-xs">
+                <a href="../hasil/Hasil.html" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-border-sand font-label text-label-md text-on-surface hover:bg-surface-linen transition-colors">Lihat</a>
+                <button type="button" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-destructive font-label text-label-md text-destructive hover:bg-destructive-hover transition-colors">Hapus</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-canvas/60 transition-colors duration-state-change">
+            <td class="py-md px-md tabular-nums">
+              <div class="font-semibold text-on-surface">12 Des 2026</div>
+              <div class="font-label text-label-sm text-on-surface-muted">11:24 WIB</div>
+            </td>
+            <td class="py-md px-md">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-negative-bg text-negative-text border border-negative-border font-label text-label-sm whitespace-nowrap">Negatif</span>
+            </td>
+            <td class="py-md px-md tabular-nums">
+              <div class="text-on-surface">Usia 28 th · Suhu 36,7 °C</div>
+              <div class="font-label text-label-sm text-on-surface-muted">SpO2 98%</div>
+            </td>
+            <td class="py-md px-md text-right tabular-nums">
+              <div class="font-semibold text-on-surface">94,2%</div>
+              <div class="font-label text-label-sm text-on-surface-muted">Kemiripan 95,5%</div>
+            </td>
+            <td class="py-md px-md text-right">
+              <div class="inline-flex items-center justify-end gap-xs">
+                <a href="../hasil/Hasil.html" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-border-sand font-label text-label-md text-on-surface hover:bg-surface-linen transition-colors">Lihat</a>
+                <button type="button" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-destructive font-label text-label-md text-destructive hover:bg-destructive-hover transition-colors">Hapus</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-canvas/60 transition-colors duration-state-change">
+            <td class="py-md px-md tabular-nums">
+              <div class="font-semibold text-on-surface">11 Des 2026</div>
+              <div class="font-label text-label-sm text-on-surface-muted">16:45 WIB</div>
+            </td>
+            <td class="py-md px-md">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-positive-bg text-positive-text border border-positive-border font-label text-label-sm whitespace-nowrap">Positif Pneumonia</span>
+            </td>
+            <td class="py-md px-md tabular-nums">
+              <div class="text-on-surface">Usia 67 th · Suhu 38,9 °C</div>
+              <div class="font-label text-label-sm text-on-surface-muted">SpO2 87%</div>
+            </td>
+            <td class="py-md px-md text-right tabular-nums">
+              <div class="font-semibold text-on-surface">100,0%</div>
+              <div class="font-label text-label-sm text-on-surface-muted">Kemiripan 86,1%</div>
+            </td>
+            <td class="py-md px-md text-right">
+              <div class="inline-flex items-center justify-end gap-xs">
+                <a href="../hasil/Hasil.html" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-border-sand font-label text-label-md text-on-surface hover:bg-surface-linen transition-colors">Lihat</a>
+                <button type="button" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-destructive font-label text-label-md text-destructive hover:bg-destructive-hover transition-colors">Hapus</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-canvas/60 transition-colors duration-state-change">
+            <td class="py-md px-md tabular-nums">
+              <div class="font-semibold text-on-surface">11 Des 2026</div>
+              <div class="font-label text-label-sm text-on-surface-muted">09:12 WIB</div>
+            </td>
+            <td class="py-md px-md">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-negative-bg text-negative-text border border-negative-border font-label text-label-sm whitespace-nowrap">Negatif</span>
+            </td>
+            <td class="py-md px-md tabular-nums">
+              <div class="text-on-surface">Usia 34 th · Suhu 37,1 °C</div>
+              <div class="font-label text-label-sm text-on-surface-muted">SpO2 97%</div>
+            </td>
+            <td class="py-md px-md text-right tabular-nums">
+              <div class="font-semibold text-on-surface">88,5%</div>
+              <div class="font-label text-label-sm text-on-surface-muted">Kemiripan 90,8%</div>
+            </td>
+            <td class="py-md px-md text-right">
+              <div class="inline-flex items-center justify-end gap-xs">
+                <a href="../hasil/Hasil.html" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-border-sand font-label text-label-md text-on-surface hover:bg-surface-linen transition-colors">Lihat</a>
+                <button type="button" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-destructive font-label text-label-md text-destructive hover:bg-destructive-hover transition-colors">Hapus</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-canvas/60 transition-colors duration-state-change">
+            <td class="py-md px-md tabular-nums">
+              <div class="font-semibold text-on-surface">10 Des 2026</div>
+              <div class="font-label text-label-sm text-on-surface-muted">15:30 WIB</div>
+            </td>
+            <td class="py-md px-md">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-positive-bg text-positive-text border border-positive-border font-label text-label-sm whitespace-nowrap">Positif Pneumonia</span>
+            </td>
+            <td class="py-md px-md tabular-nums">
+              <div class="text-on-surface">Usia 61 th · Suhu 39,0 °C</div>
+              <div class="font-label text-label-sm text-on-surface-muted">SpO2 90%</div>
+            </td>
+            <td class="py-md px-md text-right tabular-nums">
+              <div class="font-semibold text-on-surface">79,4%</div>
+              <div class="font-label text-label-sm text-on-surface-muted">Kemiripan 87,3%</div>
+            </td>
+            <td class="py-md px-md text-right">
+              <div class="inline-flex items-center justify-end gap-xs">
+                <a href="../hasil/Hasil.html" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-border-sand font-label text-label-md text-on-surface hover:bg-surface-linen transition-colors">Lihat</a>
+                <button type="button" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-destructive font-label text-label-md text-destructive hover:bg-destructive-hover transition-colors">Hapus</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-canvas/60 transition-colors duration-state-change">
+            <td class="py-md px-md tabular-nums">
+              <div class="font-semibold text-on-surface">10 Des 2026</div>
+              <div class="font-label text-label-sm text-on-surface-muted">10:05 WIB</div>
+            </td>
+            <td class="py-md px-md">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-negative-bg text-negative-text border border-negative-border font-label text-label-sm whitespace-nowrap">Negatif</span>
+            </td>
+            <td class="py-md px-md tabular-nums">
+              <div class="text-on-surface">Usia 42 th · Suhu 36,9 °C</div>
+              <div class="font-label text-label-sm text-on-surface-muted">SpO2 99%</div>
+            </td>
+            <td class="py-md px-md text-right tabular-nums">
+              <div class="font-semibold text-on-surface">96,0%</div>
+              <div class="font-label text-label-sm text-on-surface-muted">Kemiripan 94,1%</div>
+            </td>
+            <td class="py-md px-md text-right">
+              <div class="inline-flex items-center justify-end gap-xs">
+                <a href="../hasil/Hasil.html" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-border-sand font-label text-label-md text-on-surface hover:bg-surface-linen transition-colors">Lihat</a>
+                <button type="button" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-destructive font-label text-label-md text-destructive hover:bg-destructive-hover transition-colors">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+
+</body></html>

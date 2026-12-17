@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="id" style="scrollbar-gutter: stable;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Skrining Pneumonia CBR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#FBF8F3',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2B24',
+        'on-surface-muted': '#526058',
+        'surface-linen': '#F4EFE6',
+        'border-sand': '#E6DFD3',
+        'border-card': '#E8E2D9',
+        'primary': '#2F5D4B',
+        'primary-hover': '#234739',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E8F1EC',
+        'on-primary-tint': '#1C2B24',
+        'accent': '#D95D39',
+        'accent-tint': '#FDF0EB',
+        'accent-border': '#F5CFC2',
+        'on-accent-tint': '#9E3B1E',
+        'negative-bg': '#EAF3EE',
+        'negative-text': '#245340',
+        'negative-border': '#BDD8C9',
+        'positive-bg': '#FDF1F0',
+        'positive-text': '#A62626',
+        'positive-border': '#F3C4C0',
+        'destructive': '#C53030',
+        'on-destructive': '#FFFFFF',
+        'destructive-hover': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'header': '80px',
+        'top-offset': '112px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] bg-canvas text-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Fixed Top Header (80px) -->
+  <header class="fixed top-0 left-0 right-0 z-40 h-header bg-canvas/95 backdrop-blur-sm border-b border-border-sand">
+    <div class="max-w-[1040px] mx-auto px-lg h-full flex items-center justify-between gap-md">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-default">
+        <span class="w-10 h-10 rounded-default bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="stethoscope" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface whitespace-nowrap">Skrining Pneumonia CBR</span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="flex items-center gap-xs">
+        <a href="../dashboard/Dashboard.html" aria-current="page" class="px-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Dashboard</span>
+        </a>
+        <a href="../isi-data/IsiData.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Isi Data</span>
+        </a>
+        <a href="../hasil/Hasil.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Hasil</span>
+        </a>
+        <a href="../riwayat/Riwayat.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md tabular-nums whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Riwayat (12)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1040px] mx-auto px-lg pt-top-offset pb-2xl flex flex-col gap-lg">
+
+    <!-- Editorial Hero Card (Asymmetric 2-column) -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border-sand rounded-xl p-xl shadow-[0_4px_20px_rgba(28,43,36,0.04)] grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+      <div class="lg:col-span-7 flex flex-col items-start gap-md">
+        <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs px-3.5 py-1.5 rounded-full bg-accent-tint text-on-accent-tint border border-accent-border font-label text-label-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-accent" stroke-width="1.75" aria-hidden="true"></i>
+          Sistem Pendukung Keputusan Klinis
+        </span>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+          Skrining Awal Pneumonia Berbasis Kemiripan Kasus
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose">
+          Metode Case-Based Reasoning (CBR) membandingkan 12 gejala klinis dan tanda vital pasien secara langsung terhadap 710 rekam kasus terverifikasi untuk membantu penilaian awal yang cepat dan transparan.
+        </p>
+
+        <div class="pt-sm">
+          <a href="../isi-data/IsiData.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm h-12 px-xl rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Mulai Pemeriksaan →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-surface-linen border border-border-sand rounded-lg p-lg flex flex-col gap-md">
+          <div class="pb-md border-b border-border-sand flex items-center justify-between gap-sm">
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">710</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Kasus Klinis</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted text-right">Data terverifikasi</span>
+          </div>
+
+          <div class="pb-md border-b border-border-sand flex items-center justify-between gap-sm">
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">K = 5</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Kasus Terdekat</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted text-right">Voting berbobot</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-sm">
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">100%</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Privasi Lokal</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted text-right">Tanpa kirim ke server</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How CBR Works (4-Step Horizontal Cards) -->
+    <section aria-labelledby="cbr-flow-title" class="flex flex-col gap-md">
+      <div class="flex items-baseline justify-between gap-md">
+        <h2 id="cbr-flow-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Alur Penalaran Klinis CBR
+        </h2>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">4 tahap penentuan kemiripan</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+        <article class="bg-surface border border-border-sand rounded-xl p-lg shadow-[0_4px_20px_rgba(28,43,36,0.04)] flex flex-col gap-sm h-full">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center px-3 py-1 rounded-full bg-accent-tint text-on-accent-tint border border-accent-border font-label text-label-md font-semibold tabular-nums">01 Retrieve</span>
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Mencari 5 kasus historis paling mirip dari 710 data pasien berdasarkan jarak kemiripan 12 parameter gejala.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-border-sand rounded-xl p-lg shadow-[0_4px_20px_rgba(28,43,36,0.04)] flex flex-col gap-sm h-full">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center px-3 py-1 rounded-full bg-accent-tint text-on-accent-tint border border-accent-border font-label text-label-md font-semibold tabular-nums">02 Reuse</span>
+            <i data-lucide="git-merge" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Menghitung voting berbobot dari status 5 kasus terdekat untuk menghasilkan tingkat keyakinan skrining awal.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-border-sand rounded-xl p-lg shadow-[0_4px_20px_rgba(28,43,36,0.04)] flex flex-col gap-sm h-full">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center px-3 py-1 rounded-full bg-accent-tint text-on-accent-tint border border-accent-border font-label text-label-md font-semibold tabular-nums">03 Revise</span>
+            <i data-lucide="clipboard-check" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Menampilkan 3 fitur paling berpengaruh serta faktor risiko agar tenaga medis dapat meninjau konteks klinisnya.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-border-sand rounded-xl p-lg shadow-[0_4px_20px_rgba(28,43,36,0.04)] flex flex-col gap-sm h-full">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center px-3 py-1 rounded-full bg-accent-tint text-on-accent-tint border border-accent-border font-label text-label-md font-semibold tabular-nums">04 Retain</span>
+            <i data-lucide="bookmark-check" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Menyimpan ringkasan hasil pemeriksaan secara lokal di peramban untuk memudahkan pemantauan riwayat pasien.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Subtle Medical Disclaimer Footer Bar -->
+    <footer class="bg-surface-linen border border-border-sand rounded-xl p-lg flex items-start gap-md">
+      <i data-lucide="shield-alert" class="w-5 h-5 text-primary shrink-0 mt-0.5" stroke-width="1.75" aria-hidden="true"></i>
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted leading-relaxed">
+        <strong class="font-semibold text-on-surface">Catatan Klinis:</strong> Skrining Pneumonia CBR adalah alat bantu keputusan klinis awal berbasis 12 gejala dan tanda vital. Hasil tidak menggantikan pemeriksaan fisik dokter, foto toraks, maupun uji laboratorium.
+      </p>
+    </footer>
+
+  </main>
+
+
+</body></html>

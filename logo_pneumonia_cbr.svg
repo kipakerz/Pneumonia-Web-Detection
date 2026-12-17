@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" fill="none">
+  <defs>
+    <!-- Mask for crisp green heartbeat pulse cutout across both lung lobes -->
+    <mask id="pulse-cutout">
+      <rect width="128" height="128" fill="white"/>
+      <!-- Left lung pulse line -->
+      <path d="M 18 70 L 34 70 L 40 50 L 47 84 L 53 70 L 60 70"
+            stroke="black" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <!-- Right lung pulse line -->
+      <path d="M 68 70 L 75 70 L 81 52 L 88 82 L 94 70 L 110 70"
+            stroke="black" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </mask>
+  </defs>
+
+  <!-- Rounded square emerald green app badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#15803D"/>
+
+  <!-- White minimalist lungs + trachea with pulse cutout -->
+  <g mask="url(#pulse-cutout)" fill="#FFFFFF">
+    <!-- Trachea + Bronchi -->
+    <path d="M 60 22 C 60 20.5 61 19.5 62.5 19.5 L 65.5 19.5 C 67 19.5 68 20.5 68 22 L 68 41 C 68 47 71.5 52.5 77 56.5 L 73.5 63 C 69.5 60 66.2 56.8 64 53 C 61.8 56.8 58.5 60 54.5 63 L 51 56.5 C 56.5 52.5 60 47 60 41 Z"/>
+
+    <!-- Left Lung Lobe -->
+    <path d="M 50.5 34.5
+             C 43 32.5 33 43 26.5 58
+             C 21 71 19.5 87.5 22.5 96.5
+             C 24.5 102.5 29.5 104.5 35.5 101.5
+             C 41.5 98.5 46 97 51 95
+             C 56 93 58 87.5 58 78.5
+             C 58 68 57 52 55.5 43
+             C 54.8 38.5 53 35.2 50.5 34.5 Z"/>
+
+    <!-- Right Lung Lobe (mirrored horizontally around x=64) -->
+    <path d="M 77.5 34.5
+             C 85 32.5 95 43 101.5 58
+             C 107 71 108.5 87.5 105.5 96.5
+             C 103.5 102.5 98.5 104.5 92.5 101.5
+             C 86.5 98.5 82 97 77 95
+             C 72 93 70 87.5 70 78.5
+             C 70 68 71 52 72.5 43
+             C 73.2 38.5 75 35.2 77.5 34.5 Z"/>
+  </g>
+</svg>

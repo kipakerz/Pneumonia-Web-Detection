@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="id" style="scrollbar-gutter: stable;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isi Data Pasien — Skrining Pneumonia CBR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#FBF8F3',
+        'surface': '#FFFFFF',
+        'on-surface': '#1C2B24',
+        'on-surface-muted': '#526058',
+        'surface-linen': '#F4EFE6',
+        'border-sand': '#E6DFD3',
+        'border-card': '#E8E2D9',
+        'primary': '#2F5D4B',
+        'primary-hover': '#234739',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#E8F1EC',
+        'on-primary-tint': '#1C2B24',
+        'accent': '#D95D39',
+        'accent-tint': '#FDF0EB',
+        'accent-border': '#F5CFC2',
+        'on-accent-tint': '#9E3B1E',
+        'negative-bg': '#EAF3EE',
+        'negative-text': '#245340',
+        'negative-border': '#BDD8C9',
+        'positive-bg': '#FDF1F0',
+        'positive-text': '#A62626',
+        'positive-border': '#F3C4C0',
+        'destructive': '#C53030',
+        'on-destructive': '#FFFFFF',
+        'destructive-hover': '#FEF2F2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'header': '80px',
+        'top-offset': '112px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '25px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '21px', letterSpacing: '0em', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="min-h-[1024px] bg-canvas text-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Fixed Top Header (80px) -->
+  <header class="fixed top-0 left-0 right-0 z-40 h-header bg-canvas/95 backdrop-blur-sm border-b border-border-sand">
+    <div class="max-w-[1040px] mx-auto px-lg h-full flex items-center justify-between gap-md">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-default">
+        <span class="w-10 h-10 rounded-default bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="stethoscope" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface whitespace-nowrap">Skrining Pneumonia CBR</span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="flex items-center gap-xs">
+        <a href="../dashboard/Dashboard.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Dashboard</span>
+        </a>
+        <a href="../isi-data/IsiData.html" aria-current="page" class="px-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Isi Data</span>
+        </a>
+        <a href="../hasil/Hasil.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Hasil</span>
+        </a>
+        <a href="../riwayat/Riwayat.html" class="px-md py-2 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-linen font-label text-label-md tabular-nums whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Riwayat (12)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1040px] mx-auto px-lg pt-top-offset pb-2xl flex flex-col gap-lg">
+
+    <!-- Top Breadcrumb & Quick Demo Presets -->
+    <div class="flex flex-wrap items-center justify-between gap-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-sm font-label text-label-md text-on-surface-muted">
+        <a href="../dashboard/Dashboard.html" class="hover:text-on-surface transition-colors">Dashboard</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-on-surface font-semibold">Isi Data</span>
+        <span aria-hidden="true">›</span>
+        <span>Hasil</span>
+      </nav>
+
+      <div class="flex items-center gap-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Isi Cepat:</span>
+        <button type="button" onclick="applyPreset(&#39;positif&#39;)" class="px-3.5 py-1.5 rounded-full bg-positive-bg text-positive-text border border-positive-border font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+          Contoh Positif
+        </button>
+        <button type="button" onclick="applyPreset(&#39;negatif&#39;)" class="px-3.5 py-1.5 rounded-full bg-negative-bg text-negative-text border border-negative-border font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+          Contoh Negatif
+        </button>
+      </div>
+    </div>
+
+    <form id="screening-form" class="flex flex-col gap-lg" onsubmit="event.preventDefault(); window.location.href=&#39;../hasil/Hasil.html&#39;;">
+
+      <!-- Card 1: 01 · Data Pasien & Tanda Vital -->
+      <section class="bg-surface border border-border-sand rounded-xl p-xl shadow-[0_4px_20px_rgba(28,43,36,0.04)] flex flex-col gap-lg">
+        <header class="border-b border-border-sand pb-md">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            01 · Data Pasien &amp; Tanda Vital
+          </h1>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted mt-xs">
+            Informasi demografi dasar dan pengukuran suhu tubuh serta saturasi oksigen.
+          </p>
+        </header>
+
+        <!-- Jenis Kelamin -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Jenis Kelamin</span>
+          <div class="grid grid-cols-2 sm:inline-grid sm:grid-cols-2 gap-sm max-w-md" role="radiogroup" aria-label="Jenis Kelamin">
+            <button type="button" data-group="gender" data-value="Laki-laki" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">
+              Laki-laki
+            </button>
+            <button type="button" data-group="gender" data-value="Perempuan" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              Perempuan
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Numeric Inputs in a row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Usia (tahun)</span>
+            <input id="input-usia" type="number" min="1" max="120" value="54" required class="w-full h-12 px-md rounded-md bg-surface border border-border-sand text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Masukkan usia pasien (1–120 tahun)</span>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Suhu Tubuh (°C)</span>
+            <input id="input-suhu" type="number" step="0.1" min="34" max="43" value="39.2" required class="w-full h-12 px-md rounded-md bg-surface border border-border-sand text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Normal: 36,1 °C – 37,2 °C</span>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Saturasi Oksigen (%) — Opsional</span>
+            <input id="input-spo2" type="number" min="50" max="100" value="89" class="w-full h-12 px-md rounded-md bg-surface border border-border-sand text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Normal: 95% – 100% (bila diukur)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Card 2: 02 · Gejala Pernapasan -->
+      <section class="bg-surface border border-border-sand rounded-xl p-xl shadow-[0_4px_20px_rgba(28,43,36,0.04)] flex flex-col gap-lg">
+        <header class="border-b border-border-sand pb-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            02 · Gejala Pernapasan
+          </h2>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted mt-xs">
+            Pilih tingkat keparahan gejala saluran napas yang dialami pasien saat ini.
+          </p>
+        </header>
+
+        <!-- Batuk -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Batuk</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm" role="radiogroup" aria-label="Batuk">
+            <button type="button" data-group="batuk" data-value="Tidak Ada" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tidak Ada</button>
+            <button type="button" data-group="batuk" data-value="Kering" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Kering</button>
+            <button type="button" data-group="batuk" data-value="Berdahak" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">Berdahak</button>
+            <button type="button" data-group="batuk" data-value="Berdarah" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Berdarah</button>
+          </div>
+        </div>
+
+        <!-- Sesak Napas -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sesak Napas</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm" role="radiogroup" aria-label="Sesak Napas">
+            <button type="button" data-group="sesak" data-value="Tidak Ada" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tidak Ada</button>
+            <button type="button" data-group="sesak" data-value="Ringan" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Ringan</button>
+            <button type="button" data-group="sesak" data-value="Sedang" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">Sedang</button>
+            <button type="button" data-group="sesak" data-value="Berat" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Berat</button>
+          </div>
+        </div>
+
+        <!-- Bunyi Napas Crackles -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Bunyi Napas Crackles</span>
+          <div class="grid grid-cols-2 sm:inline-grid sm:grid-cols-2 gap-sm max-w-md" role="radiogroup" aria-label="Bunyi Napas Crackles">
+            <button type="button" data-group="crackles" data-value="Tidak" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tidak</button>
+            <button type="button" data-group="crackles" data-value="Ya" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">Ya</button>
+          </div>
+        </div>
+
+        <!-- Warna Dahak -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Warna Dahak</span>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-sm" role="radiogroup" aria-label="Warna Dahak">
+            <button type="button" data-group="dahak" data-value="Tidak Ada" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tidak Ada</button>
+            <button type="button" data-group="dahak" data-value="Bening" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Bening</button>
+            <button type="button" data-group="dahak" data-value="Kuning" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">Kuning</button>
+            <button type="button" data-group="dahak" data-value="Hijau" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Hijau</button>
+            <button type="button" data-group="dahak" data-value="Berdarah" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Berdarah</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: 03 · Gejala Umum -->
+      <section class="bg-surface border border-border-sand rounded-xl p-xl shadow-[0_4px_20px_rgba(28,43,36,0.04)] flex flex-col gap-lg">
+        <header class="border-b border-border-sand pb-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            03 · Gejala Umum
+          </h2>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted mt-xs">
+            Kondisi sistemik penyerta seperti demam, nyeri dada, kelelahan, dan kesadaran.
+          </p>
+        </header>
+
+        <!-- Demam -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Demam</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm" role="radiogroup" aria-label="Demam">
+            <button type="button" data-group="demam" data-value="Tidak Ada" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tidak Ada</button>
+            <button type="button" data-group="demam" data-value="Rendah" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Rendah</button>
+            <button type="button" data-group="demam" data-value="Sedang" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Sedang</button>
+            <button type="button" data-group="demam" data-value="Tinggi" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">Tinggi</button>
+          </div>
+        </div>
+
+        <!-- Nyeri Dada -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nyeri Dada</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm" role="radiogroup" aria-label="Nyeri Dada">
+            <button type="button" data-group="nyeri" data-value="Tidak Ada" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tidak Ada</button>
+            <button type="button" data-group="nyeri" data-value="Ringan" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">Ringan</button>
+            <button type="button" data-group="nyeri" data-value="Sedang" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Sedang</button>
+            <button type="button" data-group="nyeri" data-value="Berat" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Berat</button>
+          </div>
+        </div>
+
+        <!-- Kelelahan -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kelelahan</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm" role="radiogroup" aria-label="Kelelahan">
+            <button type="button" data-group="lelah" data-value="Tidak Ada" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Tidak Ada</button>
+            <button type="button" data-group="lelah" data-value="Ringan" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Ringan</button>
+            <button type="button" data-group="lelah" data-value="Sedang" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">Sedang</button>
+            <button type="button" data-group="lelah" data-value="Berat" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Berat</button>
+          </div>
+        </div>
+
+        <!-- Kebingungan / Linglung -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kebingungan / Linglung</span>
+          <div class="grid grid-cols-2 sm:inline-grid sm:grid-cols-2 gap-sm max-w-md" role="radiogroup" aria-label="Kebingungan / Linglung">
+            <button type="button" data-group="linglung" data-value="Tidak" aria-pressed="true" class="pill-btn h-11 px-md rounded-md bg-primary-tint border-[1.5px] border-primary text-on-primary-tint font-label text-label-lg transition-colors duration-state-change">Tidak</button>
+            <button type="button" data-group="linglung" data-value="Ya" aria-pressed="false" class="pill-btn h-11 px-md rounded-md bg-surface border border-border-sand text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Ya</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-md pt-xs">
+        <button type="button" onclick="resetFormState()" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-sm h-12 px-lg rounded-full bg-surface border border-destructive text-destructive font-label text-label-lg hover:bg-destructive-hover transition-colors duration-state-change">
+          <i data-lucide="rotate-ccw" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Reset Form</span>
+        </button>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm h-12 px-xl rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+          <i data-lucide="stethoscope" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">Analisis Diagnosis</span>
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+  <script>
+    const SELECTED_CLASSES = ['bg-primary-tint', 'border-[1.5px]', 'border-primary', 'text-on-primary-tint', 'text-label-lg'];
+    const UNSELECTED_CLASSES = ['bg-surface', 'border', 'border-border-sand', 'text-on-surface-muted', 'hover:text-on-surface', 'text-label-md'];
+
+    function setGroupValue(group, value) {
+      document.querySelectorAll(`.pill-btn[data-group="${group}"]`).forEach(btn => {
+        const isSelected = btn.dataset.value === value;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.classList.remove(...SELECTED_CLASSES, ...UNSELECTED_CLASSES);
+        btn.classList.add(...(isSelected ? SELECTED_CLASSES : UNSELECTED_CLASSES));
+      });
+    }
+
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setGroupValue(btn.dataset.group, btn.dataset.value);
+      });
+    });
+
+    function applyPreset(type) {
+      if (type === 'positif') {
+        document.getElementById('input-usia').value = 54;
+        document.getElementById('input-suhu').value = 39.2;
+        document.getElementById('input-spo2').value = 89;
+        setGroupValue('gender', 'Laki-laki');
+        setGroupValue('batuk', 'Berdahak');
+        setGroupValue('sesak', 'Sedang');
+        setGroupValue('crackles', 'Ya');
+        setGroupValue('dahak', 'Kuning');
+        setGroupValue('demam', 'Tinggi');
+        setGroupValue('nyeri', 'Ringan');
+        setGroupValue('lelah', 'Sedang');
+        setGroupValue('linglung', 'Tidak');
+      } else {
+        document.getElementById('input-usia').value = 28;
+        document.getElementById('input-suhu').value = 36.7;
+        document.getElementById('input-spo2').value = 98;
+        setGroupValue('gender', 'Perempuan');
+        setGroupValue('batuk', 'Kering');
+        setGroupValue('sesak', 'Tidak Ada');
+        setGroupValue('crackles', 'Tidak');
+        setGroupValue('dahak', 'Bening');
+        setGroupValue('demam', 'Tidak Ada');
+        setGroupValue('nyeri', 'Tidak Ada');
+        setGroupValue('lelah', 'Ringan');
+        setGroupValue('linglung', 'Tidak');
+      }
+    }
+
+    function resetFormState() {
+      document.getElementById('input-usia').value = '';
+      document.getElementById('input-suhu').value = '';
+      document.getElementById('input-spo2').value = '';
+      setGroupValue('gender', 'Laki-laki');
+      setGroupValue('batuk', 'Tidak Ada');
+      setGroupValue('sesak', 'Tidak Ada');
+      setGroupValue('crackles', 'Tidak');
+      setGroupValue('dahak', 'Tidak Ada');
+      setGroupValue('demam', 'Tidak Ada');
+      setGroupValue('nyeri', 'Tidak Ada');
+      setGroupValue('lelah', 'Tidak Ada');
+      setGroupValue('linglung', 'Tidak');
+    }
+  </script>
+
+
+</body></html>
